@@ -47,7 +47,7 @@ namespace SchedulerDragDropResizeExample {
             AppointmentItem draggedAppointment = e.DragAppointments.First();
             AppointmentItem draggedAppointmentSource = e.SourceAppointments.First();
             if (draggedAppointment.LabelId != null)
-                if ((int)draggedAppointment.LabelId == 1 && (draggedAppointment.Start != ((MedicalAppointment)draggedAppointmentSource.SourceObject).StartTime))
+                if ((int)draggedAppointment.LabelId == 1 && (draggedAppointment.Start != draggedAppointmentSource.Start || draggedAppointment.End != draggedAppointmentSource.End))
                     e.Cancel = true;
         }
         [Command]
