@@ -42,7 +42,7 @@ Namespace SchedulerDragDropResizeExample
 
         <Command>
         Public Sub OnDragAppointmentOver(ByVal e As DragAppointmentOverEventArgs)
-            If e.DragAppointments.Count > 1 Then e.Effects = System.Windows.DragDropEffects.None
+            If e.DragAppointments.Count > 1 Then e.Effects = Windows.DragDropEffects.None
         End Sub
 
         <Command>
@@ -50,7 +50,7 @@ Namespace SchedulerDragDropResizeExample
             Dim draggedAppointment As AppointmentItem = e.DragAppointments.First()
             Dim draggedAppointmentSource As AppointmentItem = e.SourceAppointments.First()
             If draggedAppointment.LabelId IsNot Nothing Then
-                If CInt(draggedAppointment.LabelId) = 1 AndAlso (draggedAppointment.Start <> CType(draggedAppointmentSource.SourceObject, MedicalAppointment).StartTime) Then e.Cancel = True
+                If CInt(draggedAppointment.LabelId) = 1 AndAlso (draggedAppointment.Start <> draggedAppointmentSource.Start OrElse draggedAppointment.End <> draggedAppointmentSource.End) Then e.Cancel = True
             End If
         End Sub
 
