@@ -4,6 +4,7 @@ using DevExpress.Xpf.Scheduling;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 
 namespace SchedulerDragDropResizeExample {
     public class MainViewModel : ViewModelBase {
@@ -40,7 +41,7 @@ namespace SchedulerDragDropResizeExample {
         [Command]
         public void OnDragAppointmentOver(DragAppointmentOverEventArgs e) {
             if (e.DragAppointments.Count > 1)
-                e.Effects = System.Windows.DragDropEffects.None;
+                e.Effects = DragDropEffects.None;
         }
         [Command]
         public void OnDropAppointment(DropAppointmentEventArgs e) {
